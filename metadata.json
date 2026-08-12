@@ -1,0 +1,6 @@
+{
+  "name": "Mapa CrossFit Visual",
+  "description": "Área de Membros Exclusiva - Biblioteca Visual de Movimentos, Técnica e Performance para CrossFit",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
