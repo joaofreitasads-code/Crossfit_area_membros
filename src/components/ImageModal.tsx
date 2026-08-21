@@ -14,6 +14,7 @@ import {
   Eye
 } from 'lucide-react';
 import { Exercise } from '../types';
+import { WatermarkBadge } from './WatermarkBadge';
 
 interface ImageModalProps {
   exercise: Exercise | null;
@@ -187,6 +188,7 @@ export const ImageModal: React.FC<ImageModalProps> = ({
             style={{ transform: `scale(${zoom})` }}
             className="max-h-[75vh] max-w-[90vw] sm:max-w-[80vw] w-auto h-auto object-contain rounded-2xl border border-zinc-800 shadow-2xl shadow-red-950/20 select-none transition-all"
           />
+          <WatermarkBadge size="lg" position="bottom-right" className="bottom-4 right-4" />
         </div>
 
         {/* Navigation Arrow Right */}

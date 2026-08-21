@@ -17,6 +17,7 @@ import {
 import { Exercise, BonusMaterial, NavigationSection } from '../types';
 import { CATEGORIES } from '../data/categoriesData';
 import { ExerciseCard } from './ExerciseCard';
+import { WatermarkBadge } from './WatermarkBadge';
 
 interface DashboardViewProps {
   exercises: Exercise[];
@@ -207,6 +208,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                   />
+                  <WatermarkBadge size="xs" position="bottom-right" className="bottom-1 right-1" />
                 </div>
 
                 <div className="flex-1 flex flex-col justify-between min-w-0">
@@ -367,6 +369,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   <span className="absolute top-2 left-2 text-[10px] font-extrabold px-2 py-0.5 rounded bg-red-600 text-white uppercase">
                     {bonus.badge}
                   </span>
+                  <WatermarkBadge size="sm" position="bottom-right" className="bottom-2 right-2" />
                 </div>
 
                 <h3 className="font-bold text-white text-sm group-hover:text-red-400 transition-colors">

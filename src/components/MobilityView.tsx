@@ -1,6 +1,7 @@
 import React from 'react';
 import { Zap, Clock, FileText, Download, ExternalLink } from 'lucide-react';
 import { MOBILITY_PROTOCOLS } from '../data/mobilityData';
+import { WatermarkBadge } from './WatermarkBadge';
 
 const PDF_MOBILITY_URL = 'https://drive.google.com/file/d/1MK76BtXt9vQC32cvEbCZ_wQKO05gOCap/view?usp=sharing';
 
@@ -83,6 +84,7 @@ export const MobilityView: React.FC = () => {
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <WatermarkBadge size="sm" position="bottom-left" />
                 <span className="absolute top-3 left-3 text-[10px] font-extrabold px-2.5 py-1 rounded-lg bg-red-600 text-white uppercase tracking-wider">
                   ALVO: {protocol.targetArea}
                 </span>

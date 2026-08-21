@@ -17,6 +17,7 @@ import {
   Maximize2
 } from 'lucide-react';
 import { Exercise } from '../types';
+import { WatermarkBadge } from './WatermarkBadge';
 
 interface ExerciseDetailViewProps {
   exercise: Exercise;
@@ -144,6 +145,11 @@ export const ExerciseDetailView: React.FC<ExerciseDetailViewProps> = ({
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
+
+            {/* Top Left CrossFit Visual Watermark */}
+            <div className="absolute top-4 left-4 z-10">
+              <WatermarkBadge size="md" position="inline" />
+            </div>
 
             {/* Top Right Full Image Button */}
             <div className="absolute top-4 right-4 z-10">

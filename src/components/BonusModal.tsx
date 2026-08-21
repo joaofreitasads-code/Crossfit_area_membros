@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Download, BookOpen, CheckCircle2, ShieldCheck, FileText, Sparkles } from 'lucide-react';
 import { BonusMaterial } from '../types';
+import { WatermarkBadge } from './WatermarkBadge';
 
 interface BonusModalProps {
   bonus: BonusMaterial | null;
@@ -34,6 +35,7 @@ export const BonusModal: React.FC<BonusModalProps> = ({ bonus, onClose }) => {
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#141417] via-black/50 to-transparent" />
+          <WatermarkBadge size="md" position="top-left" className="top-4 left-4" />
 
           <button
             onClick={onClose}

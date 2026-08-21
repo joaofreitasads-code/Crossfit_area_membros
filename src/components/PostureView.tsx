@@ -1,6 +1,7 @@
 import React from 'react';
 import { Bone, CheckCircle2, ShieldAlert, FileText, Download, ExternalLink, Sparkles } from 'lucide-react';
 import { POSTURE_COMPENSATIONS } from '../data/postureData';
+import { WatermarkBadge } from './WatermarkBadge';
 
 const PDF_PROJECT_URL = 'https://drive.google.com/file/d/1jfSHz2nskJF4Sn6a17OT9O2V-vAJv_9M/view?usp=sharing';
 
@@ -40,12 +41,15 @@ export const PostureView: React.FC = () => {
       {/* Featured PDF Download Card */}
       <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-red-950/70 via-[#19161a] to-[#141417] border-2 border-red-600/60 shadow-2xl shadow-red-950/40 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 z-10 max-w-2xl">
-          <img
-            src="https://i.imgur.com/8X0zxap.png"
-            alt="Mapa Visual de Desvios Posturais"
-            referrerPolicy="no-referrer"
-            className="w-24 h-24 sm:w-28 sm:h-28 object-cover rounded-2xl border border-red-500/40 shadow-xl shrink-0"
-          />
+          <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden shrink-0 border border-red-500/40 shadow-xl">
+            <img
+              src="https://i.imgur.com/8X0zxap.png"
+              alt="Mapa Visual de Desvios Posturais"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover"
+            />
+            <WatermarkBadge size="xs" position="bottom-right" className="bottom-1 right-1" />
+          </div>
           <div className="space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600 text-white text-[10px] font-black uppercase tracking-wider shadow-md">
               <FileText className="w-3.5 h-3.5" />
@@ -91,6 +95,7 @@ export const PostureView: React.FC = () => {
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <WatermarkBadge size="md" position="bottom-right" />
                 <span className="absolute top-3 left-3 text-[10px] font-extrabold px-2.5 py-1 rounded-lg bg-red-600 text-white uppercase tracking-wider flex items-center gap-1">
                   <ShieldAlert className="w-3 h-3" />
                   <span>COMPENSAÇÃO VISUAL</span>

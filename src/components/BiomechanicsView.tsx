@@ -1,6 +1,7 @@
 import React from 'react';
 import { Brain, Download, ExternalLink, FileText, ShieldCheck } from 'lucide-react';
 import { BIOMECHANICS_TOPICS } from '../data/biomechanicsData';
+import { WatermarkBadge } from './WatermarkBadge';
 
 const DRIVE_BIOMECHANICS_PDF_URL = 'https://drive.google.com/file/d/1p-ZhzSnVoa9itL5-mDHII7ikZ4Fy0uN9/view?usp=sharing';
 
@@ -53,6 +54,7 @@ export const BiomechanicsView: React.FC = () => {
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <WatermarkBadge size="md" position="bottom-right" />
                 <span className="absolute top-3 left-3 text-[10px] font-extrabold px-2.5 py-1 rounded-lg bg-red-600 text-white uppercase tracking-wider">
                   {topic.category}
                 </span>

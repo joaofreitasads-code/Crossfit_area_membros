@@ -1,6 +1,7 @@
 import React from 'react';
 import { Star, ArrowRight, CheckCircle, Shield, Eye, Maximize2 } from 'lucide-react';
 import { Exercise } from '../types';
+import { WatermarkBadge } from './WatermarkBadge';
 
 interface ExerciseCardProps {
   exercise: Exercise;
@@ -40,6 +41,9 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
         />
 
         <div className="absolute inset-0 bg-gradient-to-t from-[#161619] via-transparent to-black/40" />
+
+        {/* CrossFit Visual Watermark Badge */}
+        <WatermarkBadge size="sm" position="bottom-right" />
 
         {/* Number Badge Top Left */}
         <div className="absolute top-3 left-3 bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10 text-white font-mono font-extrabold text-xs tracking-wider flex items-center gap-1.5 shadow-md">

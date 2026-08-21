@@ -1,6 +1,7 @@
 import React from 'react';
 import { Gift, BookOpen, Download, FileText, ArrowRight, ShieldCheck, ExternalLink } from 'lucide-react';
 import { BonusMaterial } from '../types';
+import { WatermarkBadge } from './WatermarkBadge';
 
 interface BonusViewProps {
   bonuses: BonusMaterial[];
@@ -47,7 +48,7 @@ export const BonusView: React.FC<BonusViewProps> = ({ bonuses, onOpenBonusModal 
                   {bonus.badge}
                 </span>
 
-
+                <WatermarkBadge size="md" position="bottom-right" />
               </div>
 
               {/* Title & Subtitle */}

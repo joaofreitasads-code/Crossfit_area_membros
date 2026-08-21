@@ -1,6 +1,7 @@
 import React from 'react';
 import { Clock, Play, ArrowRight, BookOpen } from 'lucide-react';
 import { Exercise } from '../types';
+import { WatermarkBadge } from './WatermarkBadge';
 
 interface HistoryViewProps {
   recentlyViewed: { id: string; timestamp: number; progressPercent: number }[];
@@ -59,6 +60,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                   />
+                  <WatermarkBadge size="xs" position="bottom-right" className="bottom-1 right-1" />
                 </div>
 
                 <div>
