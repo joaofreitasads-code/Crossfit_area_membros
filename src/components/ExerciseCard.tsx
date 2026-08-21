@@ -2,6 +2,7 @@ import React from 'react';
 import { Star, ArrowRight, CheckCircle, Shield, Eye, Maximize2 } from 'lucide-react';
 import { Exercise } from '../types';
 import { WatermarkBadge } from './WatermarkBadge';
+import { SmartImage } from './SmartImage';
 
 interface ExerciseCardProps {
   exercise: Exercise;
@@ -29,18 +30,15 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
     >
       {/* Top Image Container */}
       <div className="relative aspect-[16/10] overflow-hidden bg-zinc-900">
-        <img
+        <SmartImage
           src={exercise.imageUrl}
           alt={exercise.title}
-          referrerPolicy="no-referrer"
-          onError={(e) => {
-            // Fallback to primary Drive image or high-res crossfit placeholder if image load fails
-            e.currentTarget.src = "https://lh3.googleusercontent.com/d/1QTilA6DD3Xf5Xbe9QMJDabScse7oMBM9";
-          }}
+          size="thumbnail"
+          containerClassName="w-full h-full"
           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 brightness-90 group-hover:brightness-100"
         />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-[#161619] via-transparent to-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#161619] via-transparent to-black/40 pointer-events-none" />
 
         {/* CrossFit Visual Watermark Badge */}
         <WatermarkBadge size="sm" position="bottom-right" />

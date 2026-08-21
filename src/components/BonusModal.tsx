@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { X, Download, BookOpen, CheckCircle2, ShieldCheck, FileText, Sparkles } from 'lucide-react';
 import { BonusMaterial } from '../types';
 import { WatermarkBadge } from './WatermarkBadge';
+import { SmartImage } from './SmartImage';
+import { getOptimizedImageUrl } from '../utils/imageOptimizer';
 
 interface BonusModalProps {
   bonus: BonusMaterial | null;
@@ -27,28 +29,40 @@ export const BonusModal: React.FC<BonusModalProps> = ({ bonus, onClose }) => {
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
       <div className="bg-[#141417] border border-zinc-800 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl space-y-0 my-auto animate-fadeIn relative">
         {/* Top Image Banner */}
-        <div className="relative aspect-[21/9] bg-zinc-900 overflow-hidden">
+        <div className="relative min-h-[220px] sm:min-h-[280px] bg-zinc-950 overflow-hidden flex items-center justify-center p-4">
           <img
+            src={getOptimizedImageUrl(bonus.imageUrl, 'thumbnail')}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-25 scale-110 pointer-events-none"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#141417] via-black/40 to-black/30 pointer-events-none" />
+          
+          <SmartImage
             src={bonus.imageUrl}
             alt={bonus.title}
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover"
+            size="medium"
+            priority={true}
+            containerClassName="relative z-10 max-h-[240px] sm:max-h-[300px] w-auto h-auto flex items-center justify-center"
+            className="relative z-10 max-h-[240px] sm:max-h-[300px] w-auto h-auto object-contain rounded-xl shadow-2xl"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#141417] via-black/50 to-transparent" />
           <WatermarkBadge size="md" position="top-left" className="top-4 left-4" />
 
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 rounded-full bg-black/80 text-zinc-300 hover:text-white hover:bg-black transition-colors"
+            className="absolute top-4 right-4 z-20 p-2 rounded-full bg-black/80 text-zinc-300 hover:text-white hover:bg-red-600 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
 
-          <div className="absolute bottom-4 left-6 right-6">
+          <div className="absolute bottom-4 left-6 right-6 z-20">
             <span className="text-[10px] font-extrabold px-2.5 py-1 rounded-md bg-red-600 text-white uppercase tracking-wider mb-2 inline-block">
               {bonus.badge}
             </span>
-            <h2 className="text-xl sm:text-2xl font-black text-white font-mono uppercase tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-black text-white font-mono uppercase tracking-tight drop-shadow-md">
               {bonus.title}
             </h2>
           </div>

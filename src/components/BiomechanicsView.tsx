@@ -2,6 +2,7 @@ import React from 'react';
 import { Brain, Download, ExternalLink, FileText, ShieldCheck } from 'lucide-react';
 import { BIOMECHANICS_TOPICS } from '../data/biomechanicsData';
 import { WatermarkBadge } from './WatermarkBadge';
+import { SmartImage } from './SmartImage';
 
 const DRIVE_BIOMECHANICS_PDF_URL = 'https://drive.google.com/file/d/1p-ZhzSnVoa9itL5-mDHII7ikZ4Fy0uN9/view?usp=sharing';
 
@@ -47,15 +48,16 @@ export const BiomechanicsView: React.FC = () => {
           >
             <div className="space-y-4">
               <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-zinc-900 relative">
-                <img
+                <SmartImage
                   src={topic.imageUrl}
                   alt={topic.title}
-                  referrerPolicy="no-referrer"
+                  size="medium"
+                  containerClassName="w-full h-full"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
                 <WatermarkBadge size="md" position="bottom-right" />
-                <span className="absolute top-3 left-3 text-[10px] font-extrabold px-2.5 py-1 rounded-lg bg-red-600 text-white uppercase tracking-wider">
+                <span className="absolute top-3 left-3 z-10 text-[10px] font-extrabold px-2.5 py-1 rounded-lg bg-red-600 text-white uppercase tracking-wider">
                   {topic.category}
                 </span>
               </div>

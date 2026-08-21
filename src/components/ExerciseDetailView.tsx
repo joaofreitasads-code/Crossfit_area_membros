@@ -18,6 +18,8 @@ import {
 } from 'lucide-react';
 import { Exercise } from '../types';
 import { WatermarkBadge } from './WatermarkBadge';
+import { SmartImage } from './SmartImage';
+import { getOptimizedImageUrl } from '../utils/imageOptimizer';
 
 interface ExerciseDetailViewProps {
   exercise: Exercise;
@@ -133,32 +135,43 @@ export const ExerciseDetailView: React.FC<ExerciseDetailViewProps> = ({
         <div className="lg:col-span-5 space-y-6">
           <div
             onClick={() => onOpenImageModal && onOpenImageModal(exercise)}
-            className="group relative rounded-3xl overflow-hidden bg-zinc-900 border border-zinc-800 aspect-[4/3] shadow-2xl cursor-pointer"
+            className="group relative rounded-3xl overflow-hidden bg-zinc-950 border border-zinc-800 shadow-2xl cursor-pointer flex flex-col items-center justify-center p-2 sm:p-3 min-h-[300px] sm:min-h-[400px]"
           >
+            {/* Ambient Blurred Background of the image */}
             <img
+              src={getOptimizedImageUrl(exercise.imageUrl, 'thumbnail')}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-20 scale-110 pointer-events-none"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/40 pointer-events-none" />
+
+            {/* Crisp uncropped complete image */}
+            <SmartImage
               src={exercise.imageUrl}
               alt={exercise.title}
-              referrerPolicy="no-referrer"
-              onError={(e) => {
-                e.currentTarget.src = "https://lh3.googleusercontent.com/d/1QTilA6DD3Xf5Xbe9QMJDabScse7oMBM9";
-              }}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              size="medium"
+              priority={true}
+              containerClassName="relative z-10 w-auto h-auto max-h-[340px] sm:max-h-[420px] max-w-full flex items-center justify-center"
+              className="relative z-10 w-auto h-auto max-h-[340px] sm:max-h-[420px] max-w-full object-contain group-hover:scale-[1.02] transition-transform duration-500 rounded-xl"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
 
             {/* Top Left CrossFit Visual Watermark */}
-            <div className="absolute top-4 left-4 z-10">
+            <div className="absolute top-4 left-4 z-20">
               <WatermarkBadge size="md" position="inline" />
             </div>
 
             {/* Top Right Full Image Button */}
-            <div className="absolute top-4 right-4 z-10">
+            <div className="absolute top-4 right-4 z-20">
               <button
                 onClick={(e) => {
                   e.stopPropagation();
                   if (onOpenImageModal) onOpenImageModal(exercise);
                 }}
-                className="px-3 py-2 rounded-xl backdrop-blur-md bg-black/80 hover:bg-red-600 text-white border border-white/20 transition-all flex items-center gap-2 text-xs font-bold shadow-2xl hover:scale-105"
+                className="px-3 py-2 rounded-xl backdrop-blur-md bg-black/85 hover:bg-red-600 text-white border border-white/20 transition-all flex items-center gap-2 text-xs font-bold shadow-2xl hover:scale-105"
                 title="Ampliar e Ver Imagem Inteira"
               >
                 <Eye className="w-4 h-4 text-red-400 group-hover:text-white" />
@@ -166,10 +179,10 @@ export const ExerciseDetailView: React.FC<ExerciseDetailViewProps> = ({
               </button>
             </div>
 
-            <div className="absolute bottom-4 left-4 right-4 text-xs text-zinc-300 font-medium bg-black/70 backdrop-blur-md p-3 rounded-xl border border-white/10 flex items-center justify-between gap-2">
+            <div className="relative z-20 w-full mt-3 text-xs text-zinc-300 font-medium bg-black/75 backdrop-blur-md p-3 rounded-xl border border-white/10 flex items-center justify-between gap-2">
               <div>
                 <span className="font-bold text-white block mb-0.5">Ficha Técnica do Movimento #{exercise.number < 10 ? `0${exercise.number}` : exercise.number}</span>
-                <span className="text-[11px] text-zinc-400">Clique para ampliar a imagem em alta definição</span>
+                <span className="text-[11px] text-zinc-400">Clique para abrir em tela cheia sem cortes</span>
               </div>
               <Maximize2 className="w-4 h-4 text-red-500 shrink-0" />
             </div>

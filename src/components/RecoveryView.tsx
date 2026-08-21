@@ -2,6 +2,7 @@ import React from 'react';
 import { Activity, ShieldCheck, Clock, ExternalLink, FileText } from 'lucide-react';
 import { RECOVERY_PROTOCOLS } from '../data/recoveryData';
 import { WatermarkBadge } from './WatermarkBadge';
+import { SmartImage } from './SmartImage';
 
 const DRIVE_RECOVERY_PDF_URL = 'https://drive.google.com/file/d/1Lw5CgMTrXRFstPOOjv7PoZguBwwFMSrU/view?usp=sharing';
 
@@ -47,18 +48,19 @@ export const RecoveryView: React.FC = () => {
           >
             <div className="space-y-4">
               <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-zinc-900 relative">
-                <img
+                <SmartImage
                   src={rec.imageUrl}
                   alt={rec.title}
-                  referrerPolicy="no-referrer"
+                  size="medium"
+                  containerClassName="w-full h-full"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
                 <WatermarkBadge size="sm" position="bottom-left" />
-                <span className="absolute top-3 left-3 text-[10px] font-extrabold px-2.5 py-1 rounded-lg bg-red-600 text-white uppercase tracking-wider">
+                <span className="absolute top-3 left-3 z-10 text-[10px] font-extrabold px-2.5 py-1 rounded-lg bg-red-600 text-white uppercase tracking-wider">
                   {rec.type}
                 </span>
-                <span className="absolute bottom-3 right-3 text-[10px] font-bold px-2.5 py-1 rounded-lg bg-black/80 text-zinc-200 border border-white/10 flex items-center gap-1">
+                <span className="absolute bottom-3 right-3 z-10 text-[10px] font-bold px-2.5 py-1 rounded-lg bg-black/80 text-zinc-200 border border-white/10 flex items-center gap-1">
                   <Clock className="w-3 h-3 text-red-400" />
                   <span>{rec.timeframe}</span>
                 </span>

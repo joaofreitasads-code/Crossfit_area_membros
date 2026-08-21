@@ -2,6 +2,7 @@ import React from 'react';
 import { Gift, BookOpen, Download, FileText, ArrowRight, ShieldCheck, ExternalLink } from 'lucide-react';
 import { BonusMaterial } from '../types';
 import { WatermarkBadge } from './WatermarkBadge';
+import { SmartImage } from './SmartImage';
 
 interface BonusViewProps {
   bonuses: BonusMaterial[];
@@ -36,15 +37,16 @@ export const BonusView: React.FC<BonusViewProps> = ({ bonuses, onOpenBonusModal 
             <div className="space-y-4">
               {/* Cover Image */}
               <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-zinc-900 relative">
-                <img
+                <SmartImage
                   src={bonus.imageUrl}
                   alt={bonus.title}
-                  referrerPolicy="no-referrer"
+                  size="medium"
+                  containerClassName="w-full h-full"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
 
-                <span className="absolute top-3 left-3 text-[10px] font-extrabold px-2.5 py-1 rounded-lg bg-red-600 text-white uppercase tracking-wider shadow-md">
+                <span className="absolute top-3 left-3 z-10 text-[10px] font-extrabold px-2.5 py-1 rounded-lg bg-red-600 text-white uppercase tracking-wider shadow-md">
                   {bonus.badge}
                 </span>
 

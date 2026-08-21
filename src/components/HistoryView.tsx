@@ -2,6 +2,7 @@ import React from 'react';
 import { Clock, Play, ArrowRight, BookOpen } from 'lucide-react';
 import { Exercise } from '../types';
 import { WatermarkBadge } from './WatermarkBadge';
+import { SmartImage } from './SmartImage';
 
 interface HistoryViewProps {
   recentlyViewed: { id: string; timestamp: number; progressPercent: number }[];
@@ -54,10 +55,11 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
             >
               <div className="flex items-center gap-4">
                 <div className="w-16 h-16 rounded-xl overflow-hidden bg-zinc-900 shrink-0 relative">
-                  <img
+                  <SmartImage
                     src={exercise.imageUrl}
                     alt={exercise.title}
-                    referrerPolicy="no-referrer"
+                    size="thumbnail"
+                    containerClassName="w-full h-full"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                   />
                   <WatermarkBadge size="xs" position="bottom-right" className="bottom-1 right-1" />

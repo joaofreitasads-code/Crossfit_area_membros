@@ -18,6 +18,7 @@ import { Exercise, BonusMaterial, NavigationSection } from '../types';
 import { CATEGORIES } from '../data/categoriesData';
 import { ExerciseCard } from './ExerciseCard';
 import { WatermarkBadge } from './WatermarkBadge';
+import { SmartImage } from './SmartImage';
 
 interface DashboardViewProps {
   exercises: Exercise[];
@@ -202,10 +203,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 className="p-4 rounded-2xl bg-[#161619] border border-zinc-800 hover:border-red-900/60 transition-all flex gap-4 cursor-pointer group"
               >
                 <div className="w-20 h-20 rounded-xl overflow-hidden shrink-0 relative bg-zinc-900">
-                  <img
+                  <SmartImage
                     src={exercise.imageUrl}
                     alt={exercise.title}
-                    referrerPolicy="no-referrer"
+                    size="thumbnail"
+                    containerClassName="w-full h-full"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                   />
                   <WatermarkBadge size="xs" position="bottom-right" className="bottom-1 right-1" />
@@ -360,13 +362,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             >
               <div className="space-y-3">
                 <div className="aspect-[16/9] rounded-xl overflow-hidden bg-zinc-900 relative">
-                  <img
+                  <SmartImage
                     src={bonus.imageUrl}
                     alt={bonus.title}
-                    referrerPolicy="no-referrer"
+                    size="thumbnail"
+                    containerClassName="w-full h-full"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                   />
-                  <span className="absolute top-2 left-2 text-[10px] font-extrabold px-2 py-0.5 rounded bg-red-600 text-white uppercase">
+                  <span className="absolute top-2 left-2 z-10 text-[10px] font-extrabold px-2 py-0.5 rounded bg-red-600 text-white uppercase">
                     {bonus.badge}
                   </span>
                   <WatermarkBadge size="sm" position="bottom-right" className="bottom-2 right-2" />
